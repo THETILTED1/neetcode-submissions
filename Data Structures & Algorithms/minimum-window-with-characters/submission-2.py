@@ -1,0 +1,27 @@
+class Solution:
+    def check(self, a, b):
+        for k, v in b.items():
+            if v < a[k]:
+                return False
+        return True
+    def minWindow(self, s: str, t: str) -> str:
+        a = defaultdict(int)
+        b = defaultdict(int)
+        for c in t:
+            a[c] += 1
+            b[c] = 0
+        l = 0
+        res = ""
+        len = int(1e9)
+        for r, c in enumerate(s):
+            b[c] += 1
+            while self.check(a, b):
+                if r - l + 1 < len:
+                    len = r - l + 1
+                    res = s[l:r + 1]
+                b[s[l]] -= 1
+                l += 1
+        
+        return res
+            
+            
